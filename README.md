@@ -1,69 +1,31 @@
-# React + TypeScript + Vite
+# Mend It Appliance
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A one-page marketing site for a local appliance-repair business, built with React, TypeScript and styled-components (August 2025). It is a separate React version, not the code behind the live menditappliance.com; see [Relationship to the live site](#relationship-to-the-live-site).
 
-Currently, two official plugins are available:
+![Mend It Appliance home page](docs/screenshot.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What it includes
 
-## Expanding the ESLint configuration
+- Header with a click-to-call button
+- "What we repair" grid (refrigerators, washing machines, microwaves, dryers, dishwashers, other appliances)
+- Warranty, opening hours and service-area sections, with a map preview
+- Contact section (phone and email links)
+- Light and dark theme toggle
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Stack
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+React 19, TypeScript, Vite, styled-components, lucide-react icons.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Run it locally
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Relationship to the live site
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+I built the website for this business. This repository is **a separate React version** of that site (four commits, 3 to 5 August 2025). It is **not the source of the site that is live today** at menditappliance.com: that site is a different implementation (static HTML and JavaScript served from a PHP host, with its own copy and structure) and is not built from this code. The business name, phone number and email in this repository are the business's own public contact details.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Author: [Edgar Voskanayan](https://edgar-voskanayan-portfolio.netlify.app)
